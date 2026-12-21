@@ -2,59 +2,75 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Реклама в электронном бизнесе</title>
 <style>
-:root{--a:#7c5cff;--b:#00d4ff;--c:#ff4d8d;--bg:#0b0b1a;--t:#f2f2ff;--m:#a9a9c8}
+:root{--a:#7c5cff;--b:#00d4ff;--c:#ff4d8d;--bg:#0b0b1a;--t:#f2f2ff;--m:#b4b4d2}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t);font-family:Segoe UI,Inter,system-ui,sans-serif}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 14s ease-in-out infinite alternate;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;animation:float 14s ease-in-out infinite alternate;z-index:0}
 .o1{width:420px;height:420px;background:var(--a);top:-100px;left:-80px}
 .o2{width:380px;height:380px;background:var(--b);bottom:-120px;right:-60px;animation-delay:-5s}
-.o3{width:300px;height:300px;background:var(--c);top:40%;left:55%;animation-delay:-9s;opacity:.25}
+.o3{width:300px;height:300px;background:var(--c);top:40%;left:55%;animation-delay:-9s;opacity:.22}
 @keyframes float{to{transform:translate(80px,60px) scale(1.2)}}
-.slide{position:absolute;inset:0;padding:6vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(60px) scale(.98);transition:all .7s cubic-bezier(.2,.8,.2,1);z-index:1}
+.slide{position:absolute;inset:0;padding:5vh 6vw 9vh;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(60px) scale(.98);transition:all .7s cubic-bezier(.2,.8,.2,1);z-index:1;overflow:auto}
 .slide.active{opacity:1;visibility:visible;transform:none}
 .slide.prev{transform:translateX(-60px) scale(.98)}
-h1{font-size:clamp(34px,6vw,76px);line-height:1.05;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:grad 6s linear infinite}
+h1{font-size:clamp(34px,5.5vw,70px);line-height:1.05;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:grad 6s linear infinite}
 @keyframes grad{to{background-position:200%}}
-h2{font-size:clamp(26px,4vw,48px);margin-bottom:3vh}
+h2{font-size:clamp(24px,3.4vw,42px);margin-bottom:2vh}
 h2 span{color:var(--b)}
-p,li{font-size:clamp(15px,1.8vw,24px);color:var(--m);line-height:1.5}
-.sub{margin-top:3vh;font-size:clamp(16px,2vw,26px)}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;backdrop-filter:blur(10px);transition:.3s}
+p,li{font-size:clamp(14px,1.55vw,21px);color:var(--m);line-height:1.45}
+b{color:var(--t)}
+.sub{margin-top:2vh;font-size:clamp(15px,1.8vw,24px)}
+.src{margin-top:2vh;font-size:clamp(11px,1vw,14px);color:#7c7ca0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;backdrop-filter:blur(10px);transition:.3s}
 .card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--b);box-shadow:0 10px 40px rgba(0,212,255,.2)}
-.card b{display:block;font-size:clamp(16px,1.8vw,23px);color:var(--t);margin:6px 0}
-.card .i{font-size:40px;display:block}
-.card p{font-size:clamp(13px,1.4vw,18px)}
+.card h3{font-size:clamp(15px,1.7vw,22px);margin:4px 0}
+.card .i{font-size:34px;display:block}
+.card p{font-size:clamp(12px,1.25vw,17px)}
+.card em{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;background:rgba(0,212,255,.15);color:var(--b);font-style:normal;font-size:clamp(11px,1.1vw,14px)}
 .slide.active .an{animation:in .7s both}
 .slide.active .an:nth-child(2){animation-delay:.12s}.slide.active .an:nth-child(3){animation-delay:.24s}
 .slide.active .an:nth-child(4){animation-delay:.36s}.slide.active .an:nth-child(5){animation-delay:.48s}
 .slide.active .an:nth-child(6){animation-delay:.6s}.slide.active .an:nth-child(7){animation-delay:.72s}
 @keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-@media(max-width:800px){.two{grid-template-columns:1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:8vh}}
-table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.6vw,21px)}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+@media(max-width:800px){.two{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:7vh}}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.35vw,18px)}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
 th{color:var(--b)}td:first-child{color:var(--t);font-weight:600}td{color:var(--m)}
 tr{transition:.3s}tr:hover td{background:rgba(124,92,255,.18)}
-.num{font-size:clamp(34px,5vw,64px);font-weight:800;color:var(--b)}
-.bars{display:flex;flex-direction:column;gap:14px}
-.bar{height:34px;border-radius:10px;background:linear-gradient(90deg,var(--a),var(--b));width:0;display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:600;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.num{font-size:clamp(30px,4.4vw,58px);font-weight:800;color:var(--b);line-height:1.1}
+.num.p{color:var(--c)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:3vh}
+.stat{flex:1;min-width:150px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.stat p{font-size:clamp(12px,1.2vw,16px)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{height:30px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));width:0;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:600;font-size:clamp(12px,1.25vw,16px);white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .bar.r{background:linear-gradient(90deg,var(--c),#ff9a4d)}
 .active .bar{width:var(--w)}
 .svgbox{display:flex;justify-content:center}
 svg{max-width:100%;height:auto;overflow:visible}
 .pulse{animation:pulse 2s infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
 .spin{animation:spin 12s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 .dash{stroke-dasharray:400;stroke-dashoffset:400}
 .active .dash{animation:draw 2.5s .3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.tag{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(124,92,255,.25);color:var(--t);margin:4px;font-size:clamp(13px,1.5vw,20px)}
-ul{list-style:none}li{padding:8px 0 8px 34px;position:relative}
+.donut{stroke-dasharray:0 440;transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1) .3s}
+.active .donut{stroke-dasharray:var(--d) 440}
+.tag{display:inline-block;padding:5px 12px;border-radius:99px;background:rgba(124,92,255,.25);color:var(--t);margin:3px;font-size:clamp(12px,1.3vw,17px)}
+ul{list-style:none}li{padding:5px 0 5px 30px;position:relative}
 li:before{content:"➜";position:absolute;left:0;color:var(--c)}
-.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:10}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+.tl{display:flex;gap:12px;flex-wrap:wrap}
+.tl .card{flex:1;min-width:150px;border-top:3px solid var(--b)}
+.tl .y{font-size:clamp(20px,2.4vw,32px);font-weight:800;color:var(--c)}
+.fn{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fn div{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(12px,1.3vw,17px);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--a),var(--b));white-space:nowrap}
+.active .fn div{width:var(--w)}
+.formula{font-family:Consolas,monospace;color:var(--b);font-size:clamp(11px,1.15vw,15px)}
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:10}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:.2s}
 .nav button:hover{background:var(--a);transform:scale(1.1)}
 #cnt{color:var(--m);min-width:60px;text-align:center}
 #pg{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--b),var(--c));width:0;transition:width .5s;z-index:10}
@@ -65,92 +81,127 @@ li:before{content:"➜";position:absolute;left:0;color:var(--c)}
 <p class="an">Презентация · E-business</p>
 <h1 class="an">Реклама в электронном бизнесе</h1>
 <p class="sub an">Особенности и отличия от классической</p>
-<div class="svgbox an"><svg width="360" height="120" viewBox="0 0 360 120"><path class="dash" d="M10 90 Q60 10 110 60 T210 40 T350 20" fill="none" stroke="#00d4ff" stroke-width="5" stroke-linecap="round"/><circle class="pulse" cx="350" cy="20" r="9" fill="#ff4d8d"/></svg></div>
-<p class="an">Навигация: ← → / пробел / свайп</p>
+<div class="stats an">
+<div class="stat"><div class="num">$<span data-n="1039">0</span> млрд</div><p>мировые рекламные расходы, прогноз на 2026 год</p></div>
+<div class="stat"><div class="num p"><span data-n="68.7" data-d="1">0</span>%</div><p>из них приходится на digital</p></div>
+<div class="stat"><div class="num"><span data-n="81.4" data-d="1">0</span>%</div><p>digital-рекламы покупается программатик-способом</p></div></div>
+<p class="src an">Источник: dentsu, Global Ad Spend Forecasts, декабрь 2025</p>
 </section>
 
-<section class="slide"><h2 class="an">План <span>выступления</span></h2>
-<div class="grid">
-<div class="card an"><span class="i">📺</span><b>1. Классика</b><p>Каналы и логика</p></div>
-<div class="card an"><span class="i">🌐</span><b>2. Digital</b><p>Каналы e-business</p></div>
-<div class="card an"><span class="i">⚖️</span><b>3. Отличия</b><p>Таргет, метрики, бюджет</p></div>
-<div class="card an"><span class="i">🚀</span><b>4. Тренды</b><p>Риски и будущее</p></div></div></section>
+<section class="slide"><h2 class="an">Как реклама <span>переехала в сеть</span></h2>
+<div class="tl an">
+<div class="card"><div class="y">до 1990-х</div><h3>Эра классики</h3><p>Пресса, радио, ТВ, наружка. Реклама односторонняя, эффект оценивают опросами.</p></div>
+<div class="card"><div class="y">1994</div><h3>Первый баннер</h3><p>Появляется медийная баннерная реклама на сайтах. Впервые можно посчитать клики.</p></div>
+<div class="card"><div class="y">2000-е</div><h3>Поиск и контекст</h3><p>Запуск Google AdWords: оплата за клик, показ по запросу пользователя.</p></div>
+<div class="card"><div class="y">2007+</div><h3>Соцсети</h3><p>Таргетинг по профилю, интересам и связям. Реклама становится персональной.</p></div>
+<div class="card"><div class="y">2010-е</div><h3>Программатик</h3><p>Торги за показ в реальном времени, автоматические аукционы.</p></div>
+<div class="card"><div class="y">2020-е</div><h3>ИИ и данные</h3><p>Автооптимизация, генерация креативов, отказ от сторонних cookie.</p></div></div></section>
 
 <section class="slide"><h2 class="an">Что такое реклама в <span>e-business</span></h2>
-<div class="two"><ul class="an"><li>Продвижение товаров и услуг в интернете и цифровых средах</li><li>Работает на данных: поведение, интересы, контекст</li><li>Каждое действие пользователя можно отследить</li><li>Цель — не просто охват, а конкретное действие: клик, заявка, покупка</li></ul>
-<div class="svgbox an"><svg width="300" height="260" viewBox="0 0 300 260"><circle cx="150" cy="130" r="40" fill="#7c5cff"/><text x="150" y="137" fill="#fff" text-anchor="middle" font-size="18">Бренд</text>
-<g class="spin"><circle cx="150" cy="130" r="100" fill="none" stroke="#ffffff33" stroke-dasharray="6 8"/><circle cx="150" cy="30" r="18" fill="#00d4ff"/><circle cx="250" cy="130" r="18" fill="#ff4d8d"/><circle cx="150" cy="230" r="18" fill="#ffb84d"/><circle cx="50" cy="130" r="18" fill="#4dff9a"/></g></svg></div></div></section>
+<div class="two"><div class="an"><p>Реклама в электронном бизнесе — это платное продвижение товаров и услуг в интернете и цифровых средах, где каждое взаимодействие пользователя записывается и анализируется.</p>
+<ul><li><b>Данные.</b> Решения принимаются по поведению, а не по интуиции</li><li><b>Действие.</b> Цель — клик, заявка, покупка, а не только узнаваемость</li><li><b>Цикл.</b> Запуск → измерение → правка → масштабирование</li><li><b>Единая цепочка.</b> От показа до оплаты всё происходит в одном канале</li></ul></div>
+<div class="svgbox an"><svg width="300" height="260" viewBox="0 0 300 260"><circle cx="150" cy="130" r="40" fill="#7c5cff"/><text x="150" y="137" fill="#fff" text-anchor="middle" font-size="16">Клиент</text>
+<g class="spin"><circle cx="150" cy="130" r="100" fill="none" stroke="#ffffff33" stroke-dasharray="6 8"/><circle cx="150" cy="30" r="22" fill="#00d4ff"/><circle cx="250" cy="130" r="22" fill="#ff4d8d"/><circle cx="150" cy="230" r="22" fill="#ffb84d"/><circle cx="50" cy="130" r="22" fill="#4dff9a"/></g>
+<text x="150" y="36" font-size="11" text-anchor="middle" fill="#002">поиск</text><text x="150" y="236" font-size="11" text-anchor="middle" fill="#002">email</text></svg></div></div></section>
 
-<section class="slide"><h2 class="an">Классическая реклама: <span>каналы</span></h2>
-<div class="grid"><div class="card an"><span class="i">📺</span><b>Телевидение</b><p>Массовый охват, высокая цена</p></div>
-<div class="card an"><span class="i">📻</span><b>Радио</b><p>Локальная аудитория</p></div>
-<div class="card an"><span class="i">📰</span><b>Пресса</b><p>Доверие, узкая ниша</p></div>
-<div class="card an"><span class="i">🏙️</span><b>Наружная</b><p>Билборды, транспорт</p></div>
-<div class="card an"><span class="i">✉️</span><b>Директ-почта</b><p>Бумажные рассылки</p></div></div>
-<p class="sub an">Принцип: «одно сообщение — всем сразу».</p></section>
+<section class="slide"><h2 class="an">Классическая реклама: <span>сильные и слабые стороны</span></h2>
+<table class="an"><tr><th>Канал</th><th>Плюсы</th><th>Минусы</th><th>Цена тысячи контактов (CPM, США)</th></tr>
+<tr><td>📺 Телевидение</td><td>Массовый охват, эмоция, доверие</td><td>Дорого, нет точного таргета</td><td>эфирное ТВ ≈ $43, кабельное ≈ $21</td></tr>
+<tr><td>📻 Радио</td><td>Локальность, низкий порог</td><td>Только звук, слабая запоминаемость</td><td>зависит от станции и времени</td></tr>
+<tr><td>📰 Пресса</td><td>Доверие, целевые издания</td><td>Падающие тиражи, долгий цикл</td><td>зависит от тиража</td></tr>
+<tr><td>🏙️ Наружная</td><td>Постоянный контакт на улице</td><td>Нельзя изменить быстро</td><td>≈ $2-9</td></tr>
+<tr><td>✉️ Директ-почта</td><td>Адресность</td><td>Печать, почта, низкий отклик</td><td>высокая цена контакта</td></tr></table>
+<p class="sub an">Принцип классики — «одно сообщение всем сразу».</p>
+<p class="src an">Источник цен: The Remnant Agency, сезон 2024-25</p></section>
 
 <section class="slide"><h2 class="an">Digital-каналы: <span>арсенал</span></h2>
-<div class="grid"><div class="card an"><span class="i">🔎</span><b>SEO и контекст</b><p>Ловим спрос в момент поиска</p></div>
-<div class="card an"><span class="i">🎯</span><b>Таргетинг в соцсетях</b><p>Точный выбор аудитории</p></div>
-<div class="card an"><span class="i">📧</span><b>E-mail и push</b><p>Автоматизация и CRM</p></div>
-<div class="card an"><span class="i">🤳</span><b>Инфлюенсеры</b><p>Доверие через лидеров мнений</p></div>
-<div class="card an"><span class="i">🛒</span><b>Маркетплейсы</b><p>Реклама внутри карточек товара</p></div>
-<div class="card an"><span class="i">🔁</span><b>Ретаргетинг</b><p>Возвращаем «почти покупателей»</p></div></div></section>
+<div class="grid"><div class="card an"><span class="i">🔎</span><h3>SEO и контекст</h3><p>Реклама в момент, когда человек уже ищет товар. Самый «тёплый» спрос.</p><em>оплата за клик (CPC)</em></div>
+<div class="card an"><span class="i">🎯</span><h3>Таргет в соцсетях</h3><p>Показ по возрасту, интересам, поведению. Хорошо для импульсивного спроса.</p><em>CPM / CPC</em></div>
+<div class="card an"><span class="i">📧</span><h3>E-mail и push</h3><p>Работа с базой клиентов: триггерные цепочки, брошенные корзины.</p><em>дёшево, высокая отдача</em></div>
+<div class="card an"><span class="i">🤳</span><h3>Инфлюенсеры</h3><p>Рекомендация от лидера мнений вызывает доверие у его аудитории.</p><em>фикс / процент с продаж</em></div>
+<div class="card an"><span class="i">🛒</span><h3>Маркетплейсы</h3><p>Продвижение карточки товара внутри площадки, рядом с покупкой.</p><em>ставка за клик / показ</em></div>
+<div class="card an"><span class="i">🔁</span><h3>Ретаргетинг</h3><p>Показ тем, кто уже заходил на сайт, но не купил.</p><em>высокая конверсия</em></div></div></section>
+
+<section class="slide"><h2 class="an">Рынок: <span>digital уже большинство</span></h2>
+<div class="two"><div class="svgbox an"><svg width="280" height="280" viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="#ffffff1f" stroke-width="22"/><circle class="donut" style="--d:302" cx="90" cy="90" r="70" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round" transform="rotate(-90 90 90)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><text x="90" y="92" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">68.7%</text><text x="90" y="110" text-anchor="middle" font-size="10" fill="#b4b4d2">digital, 2026</text></svg></div>
+<div class="an"><ul><li>В 2026 году на digital приходится <b>$713 млрд из $1039 млрд</b> мировых расходов на рекламу</li><li>Рост digital в 2026 году: <b>+6.7%</b></li><li><b>81.4%</b> цифровых бюджетов покупается программатиком</li><li>Прогноз на 2027 год: рынок вырастет до <b>$1.16 трлн</b>, доля digital впервые превысит <b>70%</b></li></ul></div></div>
+<p class="src an">Источник: dentsu, Global Ad Spend Forecasts (декабрь 2025 и декабрь 2026). Оценки аналитиков различаются в зависимости от методики.</p></section>
 
 <section class="slide"><h2 class="an">Ключевые <span>отличия</span></h2>
-<table class="an"><tr><th>Критерий</th><th>Классическая</th><th>Электронная</th></tr>
-<tr><td>Аудитория</td><td>Широкая, усреднённая</td><td>Сегментированная до человека</td></tr>
-<tr><td>Коммуникация</td><td>Односторонняя</td><td>Диалог, отклик сразу</td></tr>
-<tr><td>Измеримость</td><td>Косвенная (опросы)</td><td>Прямая, в реальном времени</td></tr>
-<tr><td>Порог входа</td><td>Высокий бюджет</td><td>Можно начать с малого</td></tr>
-<tr><td>Гибкость</td><td>Правки долго и дорого</td><td>Меняем за минуты</td></tr></table></section>
+<table class="an"><tr><th>Критерий</th><th>Классическая реклама</th><th>Реклама в e-business</th></tr>
+<tr><td>Аудитория</td><td>Широкая, усреднённая</td><td>Сегменты вплоть до отдельного пользователя</td></tr>
+<tr><td>Коммуникация</td><td>Односторонняя</td><td>Диалог: комментарии, чаты, отклик</td></tr>
+<tr><td>Измерение</td><td>Опросы, рейтинги, оценки охвата</td><td>Клики, конверсии, выручка в реальном времени</td></tr>
+<tr><td>Модель оплаты</td><td>За время, площадь, охват</td><td>За показ, клик, действие или продажу</td></tr>
+<tr><td>Порог входа</td><td>Высокий (производство, эфир)</td><td>Можно начать с небольшого бюджета</td></tr>
+<tr><td>Гибкость</td><td>Правки — недели и деньги</td><td>Правки — минуты</td></tr>
+<tr><td>Путь к покупке</td><td>Разрыв между рекламой и магазином</td><td>Клик → сайт → оплата в одной цепочке</td></tr>
+<tr><td>Креатив</td><td>Один ролик на всех</td><td>Десятки вариантов под сегменты</td></tr></table></section>
 
 <section class="slide"><h2 class="an">Таргетинг и <span>персонализация</span></h2>
-<div class="two"><div class="an"><p>Реклама подстраивается под человека:</p><div><span class="tag">📍 География</span><span class="tag">🎂 Возраст</span><span class="tag">❤️ Интересы</span><span class="tag">🛍️ Поведение</span><span class="tag">📱 Устройство</span><span class="tag">⏰ Время</span></div><p class="sub">Классика покупает эфир, digital — внимание конкретного человека.</p></div>
-<div class="svgbox an"><svg width="300" height="260" viewBox="0 0 300 260"><g fill="none" stroke-width="3"><circle class="pulse" cx="150" cy="130" r="100" stroke="#7c5cff"/><circle class="pulse" cx="150" cy="130" r="65" stroke="#00d4ff"/><circle class="pulse" cx="150" cy="130" r="30" stroke="#ff4d8d"/></g><circle cx="150" cy="130" r="8" fill="#fff"/></svg></div></div></section>
+<div class="two"><div class="an"><p>Слои таргетинга, которые комбинируются:</p>
+<div><span class="tag">📍 География</span><span class="tag">🎂 Пол и возраст</span><span class="tag">❤️ Интересы</span><span class="tag">🛍️ Покупательское поведение</span><span class="tag">📱 Устройство</span><span class="tag">⏰ Время суток</span><span class="tag">👥 Похожая аудитория (lookalike)</span><span class="tag">🔁 Ретаргетинг</span></div>
+<p class="sub"><b>Пример:</b> магазин велосипедов показывает рекламу мужчинам 25-40 лет в Минске, которые интересуются велоспортом, заходили на сайт, но не оформили заказ. В классике так не получится.</p></div>
+<div class="svgbox an"><svg width="280" height="250" viewBox="0 0 300 260"><g fill="none" stroke-width="3"><circle class="pulse" cx="150" cy="130" r="110" stroke="#7c5cff"/><circle class="pulse" cx="150" cy="130" r="72" stroke="#00d4ff"/><circle class="pulse" cx="150" cy="130" r="36" stroke="#ff4d8d"/></g><circle cx="150" cy="130" r="8" fill="#fff"/><text x="150" y="22" text-anchor="middle" font-size="12" fill="#b4b4d2">все пользователи</text><text x="150" y="66" text-anchor="middle" font-size="12" fill="#b4b4d2">интересуются темой</text><text x="150" y="112" text-anchor="middle" font-size="11" fill="#fff">готовы купить</text></svg></div></div></section>
 
-<section class="slide"><h2 class="an">Измеримость: <span>метрики</span></h2>
-<div class="grid"><div class="card an"><div class="num">CTR</div><p>Доля кликов от показов</p></div>
-<div class="card an"><div class="num">CPC</div><p>Цена клика</p></div>
-<div class="card an"><div class="num">CPA</div><p>Цена целевого действия</p></div>
-<div class="card an"><div class="num">ROAS</div><p>Доход на рубль рекламы</p></div>
-<div class="card an"><div class="num">CR</div><p>Конверсия в покупку</p></div></div>
-<p class="sub an">В классике сложно ответить, какая половина бюджета сработала. В digital — видно по каждому рублю.</p></section>
+<section class="slide"><h2 class="an">Воронка: <span>пример расчёта</span></h2>
+<div class="two"><div class="fn an"><div style="--w:100%">100 000 показов</div><div style="--w:78%">1 000 кликов (CTR 1%)</div><div style="--w:56%">50 покупок (CR 5%)</div></div>
+<div class="an"><ul><li>Бюджет: <b>$1 000</b></li><li>CPM = 1000 / 100 000 × 1000 = <b>$10</b></li><li>CPC = 1000 / 1000 = <b>$1</b></li><li>CPA = 1000 / 50 = <b>$20</b></li><li>Средний чек $60 → выручка $3 000, <b>ROAS = 3.0</b></li></ul></div></div>
+<p class="sub an">Цифры учебные. Главное — в digital можно найти слабое звено воронки и исправить именно его: баннер, страницу или цену.</p></section>
 
-<section class="slide"><h2 class="an">Интерактивность и <span>вовлечение</span></h2>
-<div class="two"><ul class="an"><li>Лайки, комментарии, репосты — аудитория участвует</li><li>Пользователь переходит и покупает за пару кликов</li><li>Отзывы и UGC работают как реклама</li><li>Чат-боты отвечают мгновенно</li></ul>
-<div class="svgbox an"><svg width="300" height="240" viewBox="0 0 300 240"><rect x="10" y="20" width="190" height="60" rx="18" fill="#7c5cff"/><text x="30" y="56" fill="#fff" font-size="18">Есть скидка? 🤔</text><rect x="100" y="100" width="190" height="60" rx="18" fill="#00d4ff"/><text x="118" y="136" fill="#002" font-size="18">−15% сегодня 🎁</text><rect class="pulse" x="60" y="180" width="180" height="46" rx="23" fill="#ff4d8d"/><text x="150" y="210" fill="#fff" font-size="18" text-anchor="middle">Купить</text></svg></div></div></section>
+<section class="slide"><h2 class="an">Главные <span>метрики</span></h2>
+<div class="grid"><div class="card an"><div class="num">CTR</div><p>Кликабельность: доля кликов от показов.</p><div class="formula">клики / показы × 100%</div></div>
+<div class="card an"><div class="num">CPC</div><p>Цена клика.</p><div class="formula">расход / клики</div></div>
+<div class="card an"><div class="num">CR</div><p>Конверсия: доля посетителей, выполнивших действие.</p><div class="formula">действия / клики × 100%</div></div>
+<div class="card an"><div class="num">CPA</div><p>Цена целевого действия.</p><div class="formula">расход / действия</div></div>
+<div class="card an"><div class="num">ROAS</div><p>Отдача рекламы.</p><div class="formula">выручка / расход</div></div></div>
+<div class="stats an"><div class="stat"><div class="num p"><span data-n="6.64" data-d="2">0</span>%</div><p>средний CTR поисковой рекламы Google Ads (США, WordStream, 2026)</p></div>
+<div class="stat"><div class="num p"><span data-n="8.18" data-d="2">0</span>%</div><p>средняя конверсия поиска</p></div>
+<div class="stat"><div class="num p">$<span data-n="5.42" data-d="2">0</span></div><p>средняя цена клика в поиске</p></div></div>
+<p class="src an">Показатели сильно зависят от отрасли. Для медийных баннеров часто приводят CTR около 0.46%.</p></section>
 
-<section class="slide"><h2 class="an">Бюджет и <span>эффективность</span></h2>
-<p class="an">Иллюстративная схема: порог входа (условные единицы)</p>
+<section class="slide"><h2 class="an">Цена тысячи показов: <span>CPM по каналам</span></h2>
 <div class="bars an">
-<div class="bar r" style="--w:90%">ТВ-кампания</div><div class="bar r" style="--w:55%">Наружная</div><div class="bar" style="--w:20%">Таргет / контекст</div></div>
-<p class="sub an">Оплата может быть за результат: клик, лид, продажа, а не только за охват.</p></section>
+<div class="bar r" style="--w:100%">ТВ, эфирное (США): $43.35</div>
+<div class="bar r" style="--w:48%">ТВ, кабельное: $20.60</div>
+<div class="bar r" style="--w:21%">Наружная реклама: $2-9</div>
+<div class="bar" style="--w:17%">Facebook / Instagram: $7.40</div>
+<div class="bar" style="--w:9%">YouTube: $3.67</div>
+<div class="bar" style="--w:7%">TikTok: $2.97</div></div>
+<p class="sub an">Но главное не цена показа, а цена результата: в digital платить можно за клик, заявку или продажу.</p>
+<p class="src an">Красные столбцы — классика, синие — digital. Источник: The Remnant Agency; данные США, 2025.</p></section>
 
-<section class="slide"><h2 class="an">Скорость и <span>A/B-тесты</span></h2>
-<div class="two"><div class="an"><ul><li>Запуск за часы, а не недели</li><li>Тестируем тексты, картинки, офферы</li><li>Отключаем слабое, масштабируем сильное</li><li>Оптимизация идёт постоянно</li></ul></div>
-<div class="svgbox an"><svg width="320" height="200" viewBox="0 0 320 200"><rect x="10" y="40" width="130" height="120" rx="14" fill="#7c5cff55" stroke="#7c5cff" stroke-width="3"/><text x="75" y="110" font-size="42" fill="#fff" text-anchor="middle">A</text><rect class="pulse" x="180" y="40" width="130" height="120" rx="14" fill="#00d4ff44" stroke="#00d4ff" stroke-width="3"/><text x="245" y="110" font-size="42" fill="#fff" text-anchor="middle">B ✓</text></svg></div></div></section>
+<section class="slide"><h2 class="an">Скорость, интерактивность, <span>A/B-тесты</span></h2>
+<div class="two"><div class="an"><ul><li><b>Скорость.</b> Кампания запускается за часы, остановить или поменять её можно в любой момент</li><li><b>A/B-тест.</b> Два варианта объявления показываются разным группам. Побеждает тот, у которого выше CTR или конверсия</li><li><b>Вовлечение.</b> Лайки, комментарии, репосты и отзывы работают как бесплатное продолжение рекламы</li><li><b>Автоматизация.</b> Чат-боты и триггерные письма отвечают клиенту мгновенно</li></ul></div>
+<div class="svgbox an"><svg width="320" height="230" viewBox="0 0 320 230"><rect x="10" y="20" width="130" height="110" rx="14" fill="#7c5cff55" stroke="#7c5cff" stroke-width="3"/><text x="75" y="70" font-size="38" fill="#fff" text-anchor="middle">A</text><text x="75" y="105" font-size="16" fill="#b4b4d2" text-anchor="middle">CTR 1.2%</text><rect class="pulse" x="180" y="20" width="130" height="110" rx="14" fill="#00d4ff44" stroke="#00d4ff" stroke-width="3"/><text x="245" y="70" font-size="38" fill="#fff" text-anchor="middle">B ✓</text><text x="245" y="105" font-size="16" fill="#fff" text-anchor="middle">CTR 2.1%</text><text x="160" y="185" font-size="15" fill="#b4b4d2" text-anchor="middle">пример: побеждает B, бюджет идёт на него</text></svg></div></div></section>
 
-<section class="slide"><h2 class="an">Риски и <span>ограничения</span></h2>
-<div class="grid"><div class="card an"><span class="i">🙈</span><b>Баннерная слепота</b><p>Пользователи игнорируют рекламу</p></div>
-<div class="card an"><span class="i">🛡️</span><b>Блокировщики</b><p>Часть показов не доходит</p></div>
-<div class="card an"><span class="i">🔐</span><b>Приватность</b><p>Законы о данных и отказ от cookie</p></div>
-<div class="card an"><span class="i">🤖</span><b>Фрод</b><p>Боты и скрученные клики</p></div></div></section>
+<section class="slide"><h2 class="an">Риски и <span>как с ними работать</span></h2>
+<div class="grid"><div class="card an"><span class="i">🙈</span><h3>Баннерная слепота</h3><p>Люди привыкают и не замечают рекламу.</p><em>нативные форматы, видео, креатив</em></div>
+<div class="card an"><span class="i">🛡️</span><h3>Блокировщики</h3><p>Часть показов вообще не доходит до пользователя.</p><em>нативная реклама, e-mail, SEO</em></div>
+<div class="card an"><span class="i">🔐</span><h3>Приватность</h3><p>Законы о персональных данных, отказ от сторонних cookie.</p><em>собственные данные, согласие</em></div>
+<div class="card an"><span class="i">🤖</span><h3>Фрод и боты</h3><p>Накрученные клики и нецелевой трафик сжигают бюджет.</p><em>антифрод, чёрные списки площадок</em></div>
+<div class="card an"><span class="i">⚔️</span><h3>Конкуренция за клик</h3><p>Ставки на аукционе растут, цена клика дорожает.</p><em>оптимизация воронки и качества</em></div></div></section>
 
-<section class="slide"><h2 class="an">Тренды <span>будущего</span></h2>
-<div class="grid"><div class="card an"><span class="i">🧠</span><b>ИИ-креативы</b><p>Генерация и автооптимизация</p></div>
-<div class="card an"><span class="i">🎬</span><b>Короткое видео</b><p>Reels, Shorts, TikTok</p></div>
-<div class="card an"><span class="i">🏪</span><b>Retail media</b><p>Реклама на площадках продаж</p></div>
-<div class="card an"><span class="i">🍪</span><b>Cookieless</b><p>Контекст и first-party данные</p></div></div></section>
+<section class="slide"><h2 class="an">Тренды <span>ближайших лет</span></h2>
+<div class="grid"><div class="card an"><span class="i">🧠</span><h3>ИИ в рекламе</h3><p>Алгоритмы управляют ставками и аудиториями, ИИ создаёт креативы. По прогнозу dentsu, алгоритмическая реклама достигнет 71.6% расходов в 2026 году.</p></div>
+<div class="card an"><span class="i">🏪</span><h3>Retail media</h3><p>Реклама на площадках, где продают. По прогнозу dentsu на 2027 год, это самый быстрорастущий сегмент: +12.9%.</p></div>
+<div class="card an"><span class="i">🎬</span><h3>Видео и соцсети</h3><p>Рост платной соцсетевой рекламы около 11%, короткое видео становится основным форматом.</p></div>
+<div class="card an"><span class="i">🍪</span><h3>Мир без cookie</h3><p>Ставка на контекст, собственные данные и согласие пользователя.</p></div></div>
+<p class="src an">Источник: dentsu, Global Ad Spend Forecasts (декабрь 2025, декабрь 2026).</p></section>
 
-<section class="slide" style="text-align:center;align-items:center"><h2 class="an">Выводы</h2>
-<ul class="an" style="text-align:left"><li>Классика даёт охват и доверие, digital — точность и измеримость</li><li>Лучший результат — сочетание обоих подходов</li><li>Решения в e-business принимаются на данных</li></ul>
-<h1 class="an" style="margin-top:4vh">Спасибо за внимание!</h1><p class="an">Вопросы?</p></section>
+<section class="slide"><h2 class="an">Выводы</h2>
+<div class="grid"><div class="card an"><h3>📺 Классика</h3><p>Выбирайте для узнаваемости бренда, массового охвата и доверия.</p></div>
+<div class="card an"><h3>🌐 Digital</h3><p>Выбирайте для точного таргета, быстрых продаж и когда нужен расчёт окупаемости.</p></div>
+<div class="card an"><h3>🤝 Вместе</h3><p>Классика формирует спрос и узнаваемость, digital превращает их в заказы.</p></div></div>
+<ul class="an" style="margin-top:2vh"><li>Digital уже занимает около 69% мирового рекламного рынка</li><li>Главное преимущество — измеримость и скорость обратной связи</li><li>Главный риск — зависимость от платформ и данных</li></ul>
+<h1 class="an" style="margin-top:2vh;font-size:clamp(28px,4.5vw,56px)">Спасибо за внимание!</h1></section>
 
 <div class="nav"><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>
 <script>
 const S=[...document.querySelectorAll('.slide')];let i=0;
+function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)}
 function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+S[i].scrollTop=0;S[i].querySelectorAll('[data-n]').forEach(count);
 document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('pg').style.width=((i+1)/S.length*100)+'%';location.hash=i+1}
 document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
